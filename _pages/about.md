@@ -293,7 +293,6 @@ redirect_from:
         <p class="pub__venue">Open-Source Contribution &middot; Mitsuba 3 PR #1939, 2026</p>
         <p class="pub__links">
           <a href="https://github.com/mitsuba-renderer/mitsuba3/pull/1939">GitHub PR #1939</a>
-          <a href="{{ '/samplematching/' | relative_url }}">paper project page</a>
         </p>
       </div>
     </article>
