@@ -257,10 +257,10 @@ redirect_from:
 
     <article class="pub">
       <div class="pub__thumb pub__thumb--cover">
-        <img src="{{ '/images/smrast_thumb.jpg' | relative_url }}" alt="SmRast-VK: Real-time AAA 3D rendering on compute-only NVIDIA H20/H100 Hopper SMs">
+        <img src="{{ '/images/smrast_thumb.jpg' | relative_url }}" alt="SMRast-VK: Real-time AAA 3D rendering on compute-only NVIDIA H20/H100 Hopper SMs">
       </div>
       <div class="pub__body">
-        <h3 class="pub__title">SmRast-VK: Making Efficient AAA Game Rendering Possible on H100/A100/&hellip;</h3>
+        <h3 class="pub__title">SMRast-VK: Making Efficient AAA Game Rendering Possible on H100/A100/&hellip;</h3>
         <p class="pub__desc">
           A drop-in Khronos Vulkan 1.3 (+ emulated 1.4) wrapper ICD that executes all 5 graphics shader stages
           and the full rasterization/ROP pipeline 100% on compute-only datacenter GPU SMs (NVIDIA H20/H100, AMD MI300X)
