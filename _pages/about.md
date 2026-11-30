@@ -150,6 +150,35 @@ redirect_from:
 
     <article class="pub">
       <div class="pub__thumb">
+        <img src="{{ '/images/pwm_thumb.jpg' | relative_url }}" alt="Programmable World Model: explicit 3D OBB world state and generative rendering">
+      </div>
+      <div class="pub__body">
+        <h3 class="pub__title">Programmable World Model</h3>
+        <p class="pub__authors">
+          {% include author.html id="zheng_hui_huang" eq=true %},
+          {% include author.html id="guixu_lin" eq=true %},
+          {% include author.html id="jiacheng_lin" %},
+          {% include author.html id="yi_chuan_huang" %},
+          {% include author.html id="ruihan_yu" me=true %},
+          {% include author.html id="muyao_niu" %},
+          {% include author.html id="siqi_yang" %},
+          {% include author.html id="yu_lun_liu" %},
+          {% include author.html id="yung_yu_chuang" %},
+          {% include author.html id="kaipeng_zhang" %},
+          {% include author.html id="zhixiang_wang" %}
+        </p>
+        <p class="pub__venue">arXiv preprint, 2026</p>
+        <p class="pub__links">
+          <a href="https://alaya-lab.github.io/pwm">project page</a>
+          <a href="https://arxiv.org/abs/2609.10540">arXiv</a>
+          <a href="https://github.com/AlayaLab/pwm">code</a>
+          <a href="https://alaya-lab.github.io/PROWBench/">benchmark</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub">
+      <div class="pub__thumb">
         <img src="{{ '/images/gwr_thumb.png' | relative_url }}" alt="Generative World Renderer — Ours visual condition (snowy weather)">
       </div>
       <div class="pub__body">
@@ -215,6 +244,35 @@ redirect_from:
           <a href="https://nerfemitterpbir.github.io/">project page</a>
           <a href="https://arxiv.org/abs/2402.04829">arXiv</a>
           <a href="https://github.com/gerwang/nerf-emitter">code</a>
+        </p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="projects" class="sect-lane">
+  <h2 class="subhead">Projects</h2>
+  <div class="pub-list">
+
+    <article class="pub">
+      <div class="pub__thumb pub__thumb--cover">
+        <img src="{{ '/images/smrast_thumb.jpg' | relative_url }}" alt="SmRast-VK: Real-time AAA 3D rendering on compute-only NVIDIA H20/H100 Hopper SMs">
+      </div>
+      <div class="pub__body">
+        <h3 class="pub__title">SmRast-VK: Pure-Compute Vulkan 1.3 Software Rasterizer ICD for Datacenter GPUs</h3>
+        <p class="pub__desc">
+          A drop-in Khronos Vulkan 1.3 (+ emulated 1.4) wrapper ICD that executes all 5 graphics shader stages
+          and the full rasterization/ROP pipeline 100% on compute-only datacenter GPU SMs (NVIDIA H20/H100, AMD MI300X)
+          with native Hopper <code>sm_90a</code> PTX 8.2 kernels &mdash; achieving 38.9 FPS live AAA DX11 gameplay,
+          1.56 Gtris/s 1080p PBR, and 16,432 / 16,432 Khronos VK-GL-CTS pass rate.
+        </p>
+        <p class="pub__venue">Open-Source Project &middot; Vulkan Compute / Hopper sm_90a PTX 8.2, 2026</p>
+        <p class="pub__links">
+          <a href="{{ '/smrast-vk/' | relative_url }}">project page</a>
+          <a href="https://github.com/AuroraRyan0301/smrast-vk">code</a>
+          <a href="https://github.com/AuroraRyan0301/smrast-vk/blob/main/ARCHITECTURE.md">architecture</a>
+          <a href="https://github.com/AuroraRyan0301/smrast-vk/blob/main/docs/CTS_DASHBOARD.md">CTS dashboard</a>
         </p>
       </div>
     </article>
