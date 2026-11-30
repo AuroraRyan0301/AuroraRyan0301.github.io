@@ -277,5 +277,26 @@ redirect_from:
       </div>
     </article>
 
+    <article class="pub">
+      <div class="pub__thumb pub__thumb--cover">
+        <a href="https://github.com/mitsuba-renderer/mitsuba3/pull/1939" style="display:block;width:100%;height:100%;border:none;">
+          <img src="{{ '/images/mitsuba3_vol_thumb.jpg' | relative_url }}" alt="Mitsuba 3 prbvolpath_sm: SOTA differentiable volume renderer with sample matching">
+        </a>
+      </div>
+      <div class="pub__body">
+        <h3 class="pub__title"><a href="https://github.com/mitsuba-renderer/mitsuba3/pull/1939" style="color:inherit;border:none;">A SOTA Differentiable Volume Renderer in Mitsuba 3</a></h3>
+        <p class="pub__desc">
+          Implements <code>prbvolpath_sm</code> in Mitsuba 3 &mdash; an unbiased differentiable volumetric path integrator
+          that estimates scattering and transmittance extinction gradients jointly via Sample Matching (with configurable
+          weighted reservoir sampling for linear-complexity adjoint passes), drastically reducing gradient variance over <code>prbvolpath</code>.
+        </p>
+        <p class="pub__venue">Open-Source Contribution &middot; Mitsuba 3 PR #1939, 2026</p>
+        <p class="pub__links">
+          <a href="https://github.com/mitsuba-renderer/mitsuba3/pull/1939">GitHub PR #1939</a>
+          <a href="{{ '/samplematching/' | relative_url }}">paper project page</a>
+        </p>
+      </div>
+    </article>
+
   </div>
 </section>
