@@ -297,5 +297,19 @@ redirect_from:
       </div>
     </article>
 
+    <article class="pub">
+      <div class="pub__thumb pub__thumb--cover">
+        <a href="https://github.com/AuroraRyan0301/falcor2-prbvolpath-sm" style="display:block;width:100%;height:100%;border:none;">
+          <img src="{{ '/images/falcor2_sm_thumb.jpg' | relative_url }}" alt="Falcor's version for sample matching">
+        </a>
+      </div>
+      <div class="pub__body">
+        <h3 class="pub__title"><a href="https://github.com/AuroraRyan0301/falcor2-prbvolpath-sm" style="color:inherit;border:none;">Falcor's version for sample matching</a></h3>
+        <p class="pub__links">
+          <a href="https://github.com/AuroraRyan0301/falcor2-prbvolpath-sm">GitHub</a>
+        </p>
+      </div>
+    </article>
+
   </div>
 </section>
