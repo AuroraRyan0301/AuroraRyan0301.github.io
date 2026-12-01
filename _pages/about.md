@@ -304,7 +304,11 @@ redirect_from:
         </a>
       </div>
       <div class="pub__body">
-        <h3 class="pub__title"><a href="https://github.com/AuroraRyan0301/falcor2-prbvolpath-sm" style="color:inherit;border:none;">Falcor's version for sample matching</a></h3>
+        <h3 class="pub__title"><a href="https://github.com/AuroraRyan0301/falcor2-prbvolpath-sm" style="color:inherit;border:none;">Falcor's Version for Sample Matching</a></h3>
+        <p class="pub__desc">
+          A SlangPy / Vulkan <code>RayQuery</code> port of <code>prbvolpath_sm</code> for another popular rendering architecture
+          (NVIDIA Falcor2), achieving 4&times;&ndash;7&times; faster forward+backward steps than Mitsuba 3.
+        </p>
         <p class="pub__links">
           <a href="https://github.com/AuroraRyan0301/falcor2-prbvolpath-sm">GitHub</a>
         </p>
