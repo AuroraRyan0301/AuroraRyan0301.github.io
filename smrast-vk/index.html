@@ -8,8 +8,8 @@ sitemap: false
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SMRast-VK: Making Efficient AAA Game Rendering Possible on H100/A100/…</title>
-  <meta name="description" content="SMRast-VK is a drop-in Khronos Vulkan 1.3 (+ emulated 1.4) wrapper ICD that runs all 5 graphics shader stages and full rasterization/ROP 100% on compute-only datacenter GPU SMs (NVIDIA H20/H100, AMD MI300X).">
+  <title>SMRast-VK: Pure-Compute Vulkan Software Rasterizer for Any Datacenter GPU</title>
+  <meta name="description" content="SMRast-VK is a general-purpose Khronos Vulkan 1.3 (+ emulated 1.4) software rasterizer ICD that runs all 5 graphics shader stages and full rasterization/ROP 100% on compute-only datacenter GPU SMs — reaching ~60 FPS in live Assassin's Creed Unity with sub-1-LSB per-pixel parity against hardware Vulkan.">
   <link rel="icon" type="image/png" sizes="32x32"   href="{{ '/images/favicon-32x32.png'  | relative_url }}">
   <link rel="icon" type="image/png" sizes="192x192" href="{{ '/images/favicon-192x192.png' | relative_url }}">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ '/images/apple-touch-icon-180x180.png' | relative_url }}">
@@ -19,7 +19,7 @@ sitemap: false
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     .teaser__media {
-      aspect-ratio: 1000 / 460;
+      aspect-ratio: 2000 / 950;
       background: #0d1117;
       border-radius: 10px;
       overflow: hidden;
@@ -75,6 +75,9 @@ sitemap: false
       grid-template-columns: repeat(3, 1fr);
       gap: 1rem;
       margin: 1.5rem 0 0;
+    }
+    .pillar-grid--2 {
+      grid-template-columns: repeat(2, 1fr);
     }
     .pillar {
       background: #ffffff;
@@ -197,7 +200,7 @@ sitemap: false
 
     @media (max-width: 720px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .pillar-grid { grid-template-columns: 1fr; }
+      .pillar-grid, .pillar-grid--2 { grid-template-columns: 1fr; }
       .gallery-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -208,11 +211,11 @@ sitemap: false
     <div class="topbar__inner">
       <a class="topbar__brand" href="{{ '/' | relative_url }}">&larr; Ruihan Yu</a>
       <nav class="topbar__nav">
-        <a href="#overview">Overview</a>
+        <a href="#overview">Philosophy</a>
         <a href="#architecture">Architecture</a>
         <a href="#pipeline">Pipeline</a>
         <a href="#benchmarks">Benchmarks</a>
-        <a href="#gallery">Gallery</a>
+        <a href="#roadmap">Next: SW RT</a>
         <a href="#quickstart">Quick Start</a>
       </nav>
     </div>
@@ -221,24 +224,24 @@ sitemap: false
   <main>
 
     <section class="hero">
-      <p class="eyebrow">Open-Source Systems Project &nbsp;&middot;&nbsp; Vulkan 1.3 / 1.4 Compute ICD</p>
+      <p class="eyebrow">Open-Source Systems Project &nbsp;&middot;&nbsp; Vulkan 1.3 / 1.4 Pure-Compute ICD &nbsp;&middot;&nbsp; v2.0.0</p>
       <h1 class="hero__title">
         SMRast-VK: Making Efficient AAA Game Rendering<br>
-        Possible on H100 / A100 / &hellip;
+        Possible on Any Datacenter GPU
       </h1>
 
       <p class="hero__authors">
         {% include author.html id="ruihan_yu" me=true %}
       </p>
       <p class="hero__affil">
-        Drop-in Khronos Vulkan 1.3 (+ Emulated 1.4) Wrapper ICD &nbsp;&middot;&nbsp; MIT License
+        Drop-in Khronos Vulkan 1.3 (+ Emulated 1.4) Software Rasterizer ICD &nbsp;&middot;&nbsp; MIT License
       </p>
 
       <div class="btn-row">
         <a class="btn" href="https://github.com/AuroraRyan0301/smrast-vk">GitHub Repository</a>
         <a class="btn" href="https://github.com/AuroraRyan0301/smrast-vk/blob/main/ARCHITECTURE.md">Architecture</a>
         <a class="btn" href="https://github.com/AuroraRyan0301/smrast-vk/blob/main/docs/CTS_DASHBOARD.md">VK-GL-CTS Dashboard</a>
-        <a class="btn" href="https://github.com/AuroraRyan0301/smrast-vk/blob/main/docs/ARCHITECTURE_AND_NOTES.md">Engineering Notes</a>
+        <a class="btn" href="https://github.com/AuroraRyan0301/smrast-vk/blob/main/ROADMAP.md">Roadmap (SW Ray Tracing)</a>
       </div>
     </section>
 
@@ -246,21 +249,23 @@ sitemap: false
       <figure>
         <div class="teaser__media">
           <img src="{{ '/smrast-vk/static/images/teaser.jpg' | relative_url }}"
-               width="2000" height="920"
-               alt="SMRast-VK: Real-time AAA 3D rendering executed purely on NVIDIA H20/H100 Hopper compute SMs">
+               width="2000" height="950"
+               alt="SMRast-VK: Pure-compute Vulkan 1.3/1.4 software rasterizer ICD running AAA 3D graphics on any datacenter GPU">
         </div>
         <figcaption>
-          <strong>SMRast-VK</strong> unlocks real-time Vulkan 1.3, DX11 (DXVK), and DX12 (vkd3d-proton) graphics rendering
-          on compute-only datacenter GPUs (NVIDIA H20 / H100, AMD MI300X) &mdash; executing all 5 shader stages and full
-          rasterization/ROP purely on GPU compute SMs while touching zero hardware rasterizers or ROPs.
+          <strong>SMRast-VK</strong> is a general-purpose software rasterizer ICD that turns <strong>any compute-only
+          datacenter GPU</strong> into a real-time Vulkan 1.3, DX11 (DXVK), and DX12 (vkd3d-proton) engine for AAA
+          games and 3D workloads &mdash; reaching <strong>~60 FPS in live <em>Assassin's Creed Unity</em></strong>
+          (<code>58.4&ndash;67.7 FPS</code>, ~14,500 draws/frame) purely on GPU compute SMs with zero hardware
+          rasterizers, zero ROPs, and zero RT cores.
         </figcaption>
       </figure>
 
       <div class="kpi-grid">
         <div class="kpi-card">
-          <span class="kpi-card__val">38.9 FPS</span>
-          <span class="kpi-card__lbl">Live AAA DX11 Gameplay</span>
-          <span class="kpi-card__sub">~14.5K draws/f on H20 SMs</span>
+          <span class="kpi-card__val">60 FPS</span>
+          <span class="kpi-card__lbl">Live <em>AC Unity</em> (720p)</span>
+          <span class="kpi-card__sub">58.4 avg &middot; 61.5&ndash;67.7 peak &middot; 0% VTG</span>
         </div>
         <div class="kpi-card">
           <span class="kpi-card__val">1.56 Gtris/s</span>
@@ -273,37 +278,73 @@ sitemap: false
           <span class="kpi-card__sub">36/36 core modules @ 100%</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-card__val">0 HW ROPs</span>
-          <span class="kpi-card__lbl">100% Pure Compute Queue</span>
-          <span class="kpi-card__sub">13 Hopper PTX + VK Fallback</span>
+          <span class="kpi-card__val">0.38 / 255</span>
+          <span class="kpi-card__lbl">Per-Pixel vs HW Vulkan</span>
+          <span class="kpi-card__sub">ACU MeanRGB &middot; UE4 48.8&ndash;57.3 dB</span>
         </div>
       </div>
     </section>
 
     <section id="overview" class="sect sect--frag-inner">
-      <h2 class="subhead">Why SMRast-VK?</h2>
+      <h2 class="subhead">Design Philosophy</h2>
       <div class="prose">
         <p>
-          Datacenter compute GPUs such as <strong>NVIDIA H20 / H100</strong> and <strong>AMD MI300X</strong> ship
-          with disabled, absent, or restricted fixed-function graphics and ROP pipelines (for example, submitting
-          to hardware graphics queues hangs DMA on NVIDIA H20). That forces headless simulators, world-model data
-          pipelines, and cloud graphics workloads onto CPU Mesa Lavapipe (<code>llvmpipe</code>), crawling at
-          <strong>0.1&ndash;10 FPS</strong> while saturating dozens of CPU cores.
+          Modern datacenter and AI GPUs pack massive compute throughput, multi-TB/s HBM memory, and hardware Texture
+          Mapping Units (TMUs), yet frequently omit, fuse off, or restrict fixed-function graphics pipelines
+          (rasterizers and ROPs). Running Vulkan, DirectX 11, or DirectX 12 on those GPUs traditionally meant falling
+          back to CPU software rasterizers like Mesa Lavapipe at <strong>&lt;0.05&ndash;10 FPS</strong>.
         </p>
         <p>
-          Yet a compute-only H20 still exposes massive graphics-capable silicon on its pure compute queue family
-          (<code>VK_QUEUE_COMPUTE_BIT</code>): <strong>78 Hopper SMs</strong>, <strong>96 GB HBM3 at 4.0 TB/s</strong>,
-          <strong>128 GiB Full-ReBAR BAR1</strong>, <strong>8 independent hardware compute queues</strong>,
-          <strong>native Hopper <code>sm_90a</code> PTX 8.2</strong> (TMA, DPX, 1-cycle <code>redux.sync</code>,
-          4-SM Thread Block Clusters + Cross-SM DSMEM via <code>VK_NVX_binary_import</code>), 64-bit buffer atomics,
-          and fully functional hardware Texture Mapping Units (<code>textureGrad</code>).
+          Rendering a dense AAA frame (~15,000 draws/frame) on compute shaders is rarely limited by raw FLOPs &mdash;
+          it is limited by <strong>pipeline stalls, memory traffic, and draw-call granularity</strong>. SMRast-VK is
+          built around four core design principles:
         </p>
-        <p>
-          <strong>SMRast-VK</strong> follows a strict <em>hybrid passthrough principle</em>: pass native compute
-          shaders, HBM3 memory, DMA transfers, hardware TMU sampling, sparse binding, and Sync2 primitives straight
-          through to silicon, and replace <em>only</em> the missing graphics rasterizer and ROP stages with an
-          in-process all-5-stage SPIR-V&rarr;Compute lowering compiler and GPU-driven compute rasterization engine.
-        </p>
+      </div>
+
+      <div class="pillar-grid pillar-grid--2">
+        <div class="pillar">
+          <span class="pillar__tag">1 &middot; Hybrid Passthrough</span>
+          <h3>Intercept Only What Is Missing</h3>
+          <p>
+            App Compute Shaders (<code>vkCmdDispatch</code>), HBM DMA transfers, hardware TMU sampling, sparse binding,
+            and Sync2 primitives pass straight through to silicon. SMRast-VK emulates <em>only</em> the 5 graphics
+            shader stages and fixed-function rasterizer/ROP, using zero-copy linear-aliased targets and direct
+            <code>imageStore</code> writes so hardware TMUs sample render targets without extra copies.
+          </p>
+        </div>
+        <div class="pillar">
+          <span class="pillar__tag">2 &middot; Adaptive 3-Tier Rasterizer</span>
+          <h3>Match the Path to the Workload</h3>
+          <p>
+            Fullscreen quads (&le;6 verts) run as a <strong>1-dispatch fused <code>VS+FS</code> kernel</strong> in
+            shared memory (<code>32.8 &mu;s/quad</code>); micro-triangles bypass tile binning via lock-free 64-bit
+            <code>atomicMin</code> (<code>CuRast</code>); dense multi-material geometry runs through a tile-binned
+            <strong>128-material Nanite Visibility Buffer</strong> with in-register Top-K peeling and coalesced
+            deferred lighting (<code>K &le; 63</code>).
+          </p>
+        </div>
+        <div class="pillar">
+          <span class="pillar__tag">3 &middot; Multi-Slot Wave Engine</span>
+          <h3>Eliminate False Stalls &amp; Keep CPU Ahead</h3>
+          <p>
+            A <strong>20-slot <code>SmRasterSlot</code> ring</strong> tracks exact <code>viewport &cap; scissor</code>
+            rectangles and byte ranges so non-overlapping passes (like 4-cascade shadow atlases) run concurrently on a
+            single compute queue &mdash; cutting GPU idle bubbles to <strong><code>0.21 ms/frame</code></strong>
+            (<code>94.22% GR Active</code>), while lock-free <code>SmFastIndCache</code> (<code>93.3%</code> indirect
+            hit rate) keeps CPU recording ahead of the GPU.
+          </p>
+        </div>
+        <div class="pillar">
+          <span class="pillar__tag">4 &middot; Portable + Hardware-Accelerated</span>
+          <h3>Built for Any Datacenter GPU</h3>
+          <p>
+            Runtime capability probing adapts to wave width, 64-bit atomics, BDA, and bindless support &mdash; running
+            <strong>100% standard portable Vulkan 1.3 Compute</strong> across NVIDIA, AMD, and generic compute GPUs.
+            On Hopper (<code>sm_90a</code>), optional inline PTX 8.2 kernels (<code>VK_NVX_binary_import</code>, zero
+            <code>nvcc</code> dependency) accelerate hot paths while staying bit-accurate with portable GLSL
+            (<code>0.024 / 255</code> mean diff).
+          </p>
+        </div>
       </div>
     </section>
 
@@ -313,8 +354,8 @@ sitemap: false
         <p>
           Loaded as a drop-in Khronos ICD (<code>VK_ICD_FILENAMES=smrast_icd.json</code>), SMRast-VK exposes a
           standard Vulkan 1.3 (+ emulated 1.4 <code>maintenance5/6</code>) device to unmodified Vulkan apps,
-          <strong>DXVK 3.1.1 (DirectX 11)</strong>, and <strong>vkd3d-proton 3.1.0 (DirectX 12)</strong>, while
-          mapping every submission exclusively onto backend compute queues.
+          <strong>DXVK (DirectX 11)</strong>, and <strong>vkd3d-proton (DirectX 12)</strong>, while mapping every
+          submission exclusively onto backend <code>VK_QUEUE_COMPUTE_BIT</code> queues.
         </p>
       </div>
       <div class="figgrid">
@@ -331,9 +372,8 @@ sitemap: false
                alt="Correctness-First Dual-Pipeline Dispatch and Cross-Vendor Compute Backends">
           <figcaption>
             <strong>Correctness-First Dispatch &amp; Cross-Vendor Portability:</strong> static <code>O(N)</code> SPIR-V IR
-            analysis separates side-effect draws (Reference Path) from provably safe opaque/blend draws (Optimized Path),
-            while runtime capability probing pairs 13 inline Hopper <code>sm_90a</code> PTX 8.2 kernels with an automatic
-            bit-exact Vulkan Compute fallback.
+            analysis routes side-effect draws to the strict-order Reference Path and provably safe draws to the full
+            Optimized Path, across both portable Vulkan Compute and optional Hopper PTX 8.2 backends.
           </figcaption>
         </figure>
       </div>
@@ -343,9 +383,9 @@ sitemap: false
       <h2 class="subhead">GPU-Driven Compute Rasterization Pipeline</h2>
       <div class="prose">
         <p>
-          Modern AAA frames mix tiny fullscreen post-processing quads, millions of sub-pixel micro-triangles, and
-          heterogeneous 64-material deferred G-buffers and transparent passes. SMRast-VK dynamically dispatches each
-          workload onto one of three specialized pure-compute execution paths:
+          Every draw call flows without CPU readback through the fastest provably exact compute tier &mdash; backed by
+          a GPU-driven BDA index-reuse scanner and lock-free L2 static index cache that cuts redundant vertex shading
+          <strong>3&ndash;6&times;</strong>:
         </p>
       </div>
 
@@ -354,8 +394,8 @@ sitemap: false
           <img src="{{ '/smrast-vk/static/images/compute_raster_pipeline.png' | relative_url }}"
                alt="GPU-Driven Compute Rasterization and Adaptive 3-Tier Fast-Path Pipeline">
           <figcaption>
-            Three adaptive execution tiers in SMRast-VK v1.8: 1-Dispatch Fused <code>VS+FS</code> Quads, lock-free
-            64-bit CuRast micro-triangles, and tile-binned 64-material Nanite Deferred Multi-FS with register Top-K peeling.
+            Three adaptive compute tiers: 1-Dispatch Fused <code>VS+FS</code> Quads, lock-free 64-bit CuRast
+            micro-triangles, and tile-binned 128-material Nanite Deferred Multi-FS with single-pass register Top-K peeling.
           </figcaption>
         </figure>
       </div>
@@ -365,51 +405,54 @@ sitemap: false
           <span class="pillar__tag">Fast Path A</span>
           <h3>1-Dispatch Fused VS+FS Quads</h3>
           <p>
-            Lazily fuses fullscreen post-process &amp; UI quads (&le;6 verts) into <strong>one compute dispatch</strong>:
-            BDA vertex fetch &rarr; SMEM <code>VS</code> &rarr; inline Olano-Greer clip &amp; setup &rarr; 256-thread
-            <code>FS</code> shading with zero HBM3 intermediates (<code>32.8 &mu;s/quad</code>).
+            Fuses fullscreen post-process &amp; UI quads (&le;6 verts) into <strong>one compute dispatch</strong>: BDA
+            vertex fetch &rarr; SMEM <code>VS</code> &rarr; inline Olano-Greer clip &amp; setup &rarr; 256-thread
+            <code>FS</code> shading with direct <code>imageStore</code> writes (<code>32.8 &mu;s/quad</code>).
           </p>
         </div>
         <div class="pillar">
           <span class="pillar__tag">Fast Path B</span>
           <h3>CuRast 64-Bit VisBuf Micro-Tris</h3>
           <p>
-            Triangles with <code>bbox &le; 128 px</code> bypass tile binning and <code>Fine</code> completely, writing
-            lossless 31-bit Reversed-Z + Painter's Order via L1/L2 pre-rejected <code>atomicMin</code> directly inside
-            <code>hopper_dpx_bin</code> (<code>1.56 Gtris/s</code>).
+            Small triangles bypass tile binning and <code>Fine</code> completely, writing lossless 31-bit Reversed-Z +
+            exact Vulkan equal-depth tie-breaking via L1/L2 pre-rejected <code>atomicMin</code> directly inside
+            <code>Bin</code> (<code>1.56 Gtris/s</code>).
           </p>
         </div>
         <div class="pillar">
           <span class="pillar__tag">Main Pipeline C</span>
-          <h3>64-Material Nanite Multi-FS</h3>
+          <h3>128-Mat Nanite Multi-FS &amp; WaveRT</h3>
           <p>
-            Coalesces up to 2,048 mixed draws &times; 64 distinct fragment shaders with a <strong>2 MB L2 Static
-            Index-Scan Cache</strong>, <code>1.8 KB SMEM · 8 CTAs/SM</code> Hopper DPX binner, register Top-K peeling,
-            and barrier-free concurrent indirect FS dispatches.
+            Coalesces up to 2,048 mixed draws &times; 128 fragment shaders with a 20-slot WaveRT ring, 6-layer
+            <code>sp_discard</code>/<code>sp_bpeel</code> register peeling, coalesced <code>K &le; 63</code> deferred
+            lights, and barrier-free concurrent indirect FS dispatches.
           </p>
         </div>
       </div>
     </section>
 
     <section id="benchmarks" class="sect">
-      <h2 class="subhead">Benchmarks &amp; Khronos CTS Verification</h2>
+      <h2 class="subhead">Performance, Per-Pixel Parity &amp; Khronos CTS</h2>
       <div class="prose">
         <p>
-          Evaluated on <strong>NVIDIA H20</strong> (78 Hopper SMs, 96 GB HBM3 @ 4.0 TB/s, Driver <code>535.161.08</code>)
-          running 100% on pure compute queue <code>qf[2]</code>. Across the official Khronos <code>VK-GL-CTS 1.3.9.2</code>
-          36-module core graphics &amp; compute suite (uncertified developer baseline), SMRast-VK v1.8 achieves
-          <strong>16,432 / 16,432 passed (100.00% excl. 10 unavoidable spec/driver NotSupported, 0 failed, 0 crashes,
-          0 Xids)</strong>, alongside <strong>26 / 26</strong> self-hosted differential and audit-hardening regression suites.
+          Evaluated on our primary pure-compute testbed (<strong>NVIDIA H20</strong>, 78 SMs, 96 GB HBM3, pure compute
+          queue <code>qf[2]</code>, <strong>0.00%</strong> hardware VTG/Pixel warps) and verified per-pixel against
+          native <strong>NVIDIA RTX PRO 5000 hardware Vulkan</strong> across both live DX11 AAA gameplay and UE4
+          Deferred PBR workloads. Across the official Khronos <code>VK-GL-CTS 1.3.9.2</code> 36-module core suite
+          (uncertified developer baseline), SMRast-VK achieves <strong>16,432 / 16,432 passed (100.00% excl. 10
+          unavoidable spec/driver NotSupported, 0 failed, 0 crashes, 0 Xids)</strong> and <strong>33 / 33</strong>
+          self-hosted regression tests across both PTX and portable Vulkan Compute.
         </p>
       </div>
 
       <div class="figgrid">
         <figure>
           <img src="{{ '/smrast-vk/static/images/benchmarks_and_cts.png' | relative_url }}"
-               alt="NVIDIA H20 Pure-Compute Performance Progression and Khronos VK-GL-CTS 16,432/16,432 Baseline">
+               alt="SMRast-VK v2.0 Pure-Compute Performance, Per-Pixel Parity, and Khronos VK-GL-CTS 16,432/16,432 Baseline">
           <figcaption>
-            Left: real-time performance scaling from CPU Lavapipe (&lt;0.05 FPS) to SMRast-VK v1.8 (38.9 FPS peak AAA DX11,
-            1,568 FPS 1M-tri 1080p PBR). Right: 36-module Khronos <code>VK-GL-CTS 1.3.9.2</code> pass breakdown.
+            Left: pure-compute scaling from CPU Lavapipe (&lt;0.05 FPS) to SMRast-VK v2.0 (<strong>60 FPS</strong> live
+            <em>Assassin's Creed Unity</em>, <strong>1,568 FPS</strong> 1M-tri 1080p PBR). Right: 36-module Khronos
+            <code>VK-GL-CTS 1.3.9.2</code> pass breakdown and hardware-Vulkan per-pixel parity.
           </figcaption>
         </figure>
       </div>
@@ -418,30 +461,36 @@ sitemap: false
         <table class="bench">
           <thead>
             <tr>
-              <th>Workload / Benchmark (NVIDIA H20 Pure Compute)</th>
+              <th>Workload / Benchmark (Pure Compute Queue)</th>
               <th class="num">48c Lavapipe</th>
-              <th class="num">SMRast-VK v1.8</th>
-              <th>Highlight</th>
+              <th class="num">SMRast-VK v2.0</th>
+              <th>Telemetry / Parity</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Live AAA DX11 Open-World</strong> (720p, ~14.5K draws/f, 134 RPs)</td>
+              <td><strong>Live <em>Assassin's Creed Unity</em></strong> (720p, ~14.5K draws/f, 135 RPs, DXVK)</td>
               <td class="num">&lt;0.05 FPS</td>
-              <td class="num hi">38.65 / 38.89 FPS</td>
-              <td>25.7&ndash;25.9 ms/f sustained/peak, 0 Xids</td>
+              <td class="num hi">58.41 / 61.5&ndash;67.7 FPS</td>
+              <td><strong>1,000&times;+</strong> &middot; GR Active 94.22% &middot; 0.21 ms/f bubbles &middot; 0.00% VTG/Pixel</td>
             </tr>
             <tr>
               <td><strong>1M-Tri 1080p Cook-Torrance PBR</strong> (<code>smrast_stress_bench</code>)</td>
               <td class="num">10.1 FPS</td>
-              <td class="num hi">1,567.6 FPS (0.64 ms)</td>
-              <td>1.560 Gtris/s &mdash; 150&times;+ vs CPU Lavapipe</td>
+              <td class="num hi">1,568 FPS (0.64 ms)</td>
+              <td>1.560 Gtris/s &mdash; 150&times;+ vs 48-Core CPU Lavapipe</td>
             </tr>
             <tr>
               <td><strong>16-Mat &times; 256-Draw 1080p Nanite Multi-FS</strong></td>
               <td class="num">&mdash;</td>
-              <td class="num hi">1,254.4 FPS (0.80 ms)</td>
-              <td>Barrier-free concurrent Indirect FS</td>
+              <td class="num hi">1,254 FPS (0.80 ms)</td>
+              <td>Barrier-free concurrent multi-material VisBuf</td>
+            </tr>
+            <tr>
+              <td><strong>100-MegaBatch 1080p Shadow / Z-Prepass</strong></td>
+              <td class="num">&mdash;</td>
+              <td class="num hi">964.9 FPS (1.04 ms)</td>
+              <td>Single-pass Fine+Depth+HiZ &amp; WaveRT concurrency</td>
             </tr>
             <tr>
               <td><strong>120&times; 1080p Fullscreen Post-Process Quads</strong></td>
@@ -450,16 +499,10 @@ sitemap: false
               <td>4.02&times; faster via 1-dispatch fused VS+FS</td>
             </tr>
             <tr>
-              <td><strong>Hopper TMA 64 MB Copy / 4-SM Cluster DSMEM</strong></td>
+              <td><strong>Per-Pixel Diff vs Native HW Vulkan</strong> (<em>AC Unity</em> &amp; UE4 PBR)</td>
               <td class="num">&mdash;</td>
-              <td class="num hi">3,129 GB/s &middot; 8.60 &mu;s</td>
-              <td>Native inline <code>sm_90a</code> PTX 8.2 over BDA</td>
-            </tr>
-            <tr>
-              <td><strong>Commercial DX12 Engines</strong> (Proton 11 + vkd3d-proton 3.1)</td>
-              <td class="num">&mdash;</td>
-              <td class="num hi">30&ndash;287 FPS</td>
-              <td>8,000+ SM 6.6 pipelines across 8 engines, 0 crashes</td>
+              <td class="num hi">0.38&ndash;0.44 / 255 &middot; 48.8&ndash;57.3 dB</td>
+              <td>ACU Median 0.0 (PTX vs GLSL 0.024/255); UE4 0 px temporal flicker</td>
             </tr>
           </tbody>
         </table>
@@ -467,39 +510,77 @@ sitemap: false
     </section>
 
     <section id="gallery" class="sect sect--frag-inner">
-      <h2 class="subhead">Rendered Outputs on H20 Compute SMs</h2>
+      <h2 class="subhead">Rendered Outputs on Pure Compute SMs</h2>
       <div class="prose">
         <p>
-          Sample outputs rendered 100% on NVIDIA H20 pure compute queues (<code>qf[2]</code>, zero hardware rasterizer
-          or ROPs) across DirectX 12 (<code>vkd3d-proton</code>), DirectX 11 Deferred HDR PBR (<code>DXVK</code>),
-          1M-triangle 1080p PBR stress testing, and windowed MIT-SHM WSI presentation:
+          Sample outputs rendered 100% on pure compute queues (zero hardware rasterizer or ROPs) across DirectX 12
+          (<code>vkd3d-proton</code>), DirectX 11 Deferred HDR PBR (<code>DXVK</code>), 1M-triangle 1080p PBR stress
+          testing, and windowed MIT-SHM WSI presentation:
         </p>
       </div>
       <div class="gallery-grid">
         <figure>
           <img src="{{ '/smrast-vk/static/images/pbr_1m_h20.jpg' | relative_url }}"
-               alt="1M-triangle 1080p Cook-Torrance PBR rendered at 1,568 FPS on H20 SMs">
+               alt="1M-triangle 1080p Cook-Torrance PBR rendered at 1,568 FPS on compute SMs">
           <figcaption>1M-Triangle 1080p Cook-Torrance PBR &mdash; 0.64 ms/frame (1.56 Gtris/s)</figcaption>
         </figure>
         <figure>
           <img src="{{ '/smrast-vk/static/images/dx12_vkd3d_h20.jpg' | relative_url }}"
-               alt="DirectX 12 3D lit textured cube with 2x MRT via vkd3d-proton on H20 SMs">
+               alt="DirectX 12 3D lit textured cube with 2x MRT via vkd3d-proton on compute SMs">
           <figcaption>DirectX 12 (vkd3d-proton 3.1.0) &mdash; 2&times; MRT + Bindless Texture2DArray</figcaption>
         </figure>
         <figure>
           <img src="{{ '/smrast-vk/static/images/dx11_deferred_mrt_h20.jpg' | relative_url }}"
-               alt="DirectX 11 3-RT Deferred HDR PBR via DXVK on H20 SMs">
+               alt="DirectX 11 3-RT Deferred HDR PBR via DXVK on compute SMs">
           <figcaption>DirectX 11 (DXVK 3.1.1) &mdash; 3-RT Deferred HDR PBR + Indirect Instancing</figcaption>
         </figure>
         <figure>
           <img src="{{ '/smrast-vk/static/images/vkcube_h20.jpg' | relative_url }}"
-               alt="Windowed vkcube via overlapped AVX2 MIT-SHM WSI on H20 SMs">
+               alt="Windowed vkcube via overlapped AVX2 MIT-SHM WSI on compute SMs">
           <figcaption>Windowed <code>vkcube</code> &mdash; Overlapped AVX2 Swizzle + MIT-SHM WSI</figcaption>
         </figure>
       </div>
     </section>
 
-    <section id="quickstart" class="sect">
+    <section id="roadmap" class="sect">
+      <h2 class="subhead">Next Up: Pure-Compute Software Ray Tracing</h2>
+      <div class="prose">
+        <p>
+          With pure-compute rasterization reaching ~60 FPS on dense AAA games and sub-1-LSB parity against hardware
+          Vulkan, our next major milestone brings <strong>hardware-free Software Ray Tracing</strong> to compute-only
+          datacenter GPUs (zero RT Cores required) &mdash; uniting software rasterization and software ray tracing in
+          a single Vulkan ICD:
+        </p>
+      </div>
+      <div class="pillar-grid">
+        <div class="pillar">
+          <span class="pillar__tag">BVH Engine</span>
+          <h3>VK_KHR_acceleration_structure</h3>
+          <p>
+            Pure-compute GPU BLAS/TLAS construction (LBVH / PLOC / wide BVH) and dynamic geometry refitting over 64-bit
+            BDA buffers with zero RT Core dependencies.
+          </p>
+        </div>
+        <div class="pillar">
+          <span class="pillar__tag">Inline RT</span>
+          <h3>VK_KHR_ray_query</h3>
+          <p>
+            SPIR-V lowering of <code>OpRayQuery*</code> instructions into SMEM-assisted warp-coherent compute BVH
+            traversal for inline RT shadows, reflections, and GI inside any graphics or compute shader.
+          </p>
+        </div>
+        <div class="pillar">
+          <span class="pillar__tag">Wavefront RT</span>
+          <h3>VK_KHR_ray_tracing_pipeline</h3>
+          <p>
+            Compute lowering of <code>RGEN</code> / <code>RMISS</code> / <code>RCHIT</code> / <code>RAHIT</code> /
+            <code>RINT</code> stages and Shader Binding Tables (SBT) via wavefront ray sorting + indirect dispatch.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" class="sect sect--frag-inner">
       <h2 class="subhead">Quick Start</h2>
       <div class="bibtex">
 <pre>git clone https://github.com/AuroraRyan0301/smrast-vk.git
@@ -508,8 +589,9 @@ cd smrast-vk &amp;&amp; bash build.sh
 # Point any Vulkan / DXVK / vkd3d-proton app to SMRast-VK:
 export VK_ICD_FILENAMES="$PWD/smrast_icd.json"
 export VK_DRIVER_FILES="$PWD/smrast_icd.json"
+# Optional: SMRAST_HOPPER_PTX=0 (force portable Vulkan Compute) | SMRAST_GPU_INDEX=0
 
-# Run the 26/26 conformance + differential suite &amp; 1M-tri 1080p PBR benchmark:
+# Run the 33/33 conformance + differential suite &amp; 1M-tri 1080p PBR benchmark:
 bash scripts/run_conformance_suite.sh
 ./build/smrast_stress_bench --width 1920 --height 1080 --tris 1000000 --frames 25</pre>
       </div>

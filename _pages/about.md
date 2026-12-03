@@ -257,22 +257,25 @@ redirect_from:
 
     <article class="pub">
       <div class="pub__thumb pub__thumb--cover">
-        <img src="{{ '/images/smrast_thumb.jpg' | relative_url }}" alt="SMRast-VK: Real-time AAA 3D rendering on compute-only NVIDIA H20/H100 Hopper SMs">
+        <img src="{{ '/images/smrast_thumb.jpg' | relative_url }}" alt="SMRast-VK: Pure-compute Vulkan 1.3/1.4 software rasterizer ICD for any datacenter GPU">
       </div>
       <div class="pub__body">
-        <h3 class="pub__title">SMRast-VK: Making Efficient AAA Game Rendering Possible on H100/A100/&hellip;</h3>
+        <h3 class="pub__title"><a href="{{ '/smrast-vk/' | relative_url }}" style="color:inherit;border:none;">SMRast-VK: Making Efficient AAA Game Rendering Possible on Any Datacenter GPU</a></h3>
         <p class="pub__desc">
-          A drop-in Khronos Vulkan 1.3 (+ emulated 1.4) wrapper ICD that executes all 5 graphics shader stages
-          and the full rasterization/ROP pipeline 100% on compute-only datacenter GPU SMs (NVIDIA H20/H100, AMD MI300X)
-          with native Hopper <code>sm_90a</code> PTX 8.2 kernels &mdash; achieving 38.9 FPS live AAA DX11 gameplay,
-          1.56 Gtris/s 1080p PBR, and 16,432 / 16,432 Khronos VK-GL-CTS pass rate.
+          A general-purpose Khronos Vulkan 1.3 (+ emulated 1.4) software rasterizer ICD that executes all 5 graphics
+          shader stages and the full rasterization/ROP pipeline 100% on compute-only datacenter GPU SMs (portable
+          Vulkan Compute with optional Hopper <code>sm_90a</code> PTX 8.2 acceleration) &mdash; reaching ~60 FPS
+          (58.4&ndash;67.7 FPS) in live <em>Assassin's Creed Unity</em>, 1.56 Gtris/s 1080p PBR, 16,432 / 16,432
+          Khronos VK-GL-CTS pass rate, and sub-1-LSB per-pixel parity against native hardware Vulkan (software ray
+          tracing next).
         </p>
-        <p class="pub__venue">Open-Source Project &middot; Vulkan Compute / Hopper sm_90a PTX 8.2, 2026</p>
+        <p class="pub__venue">Open-Source Project &middot; Vulkan Compute ICD &middot; v2.0.0, 2026</p>
         <p class="pub__links">
           <a href="{{ '/smrast-vk/' | relative_url }}">project page</a>
           <a href="https://github.com/AuroraRyan0301/smrast-vk">code</a>
           <a href="https://github.com/AuroraRyan0301/smrast-vk/blob/main/ARCHITECTURE.md">architecture</a>
           <a href="https://github.com/AuroraRyan0301/smrast-vk/blob/main/docs/CTS_DASHBOARD.md">CTS dashboard</a>
+          <a href="https://github.com/AuroraRyan0301/smrast-vk/blob/main/ROADMAP.md">roadmap</a>
         </p>
       </div>
     </article>
