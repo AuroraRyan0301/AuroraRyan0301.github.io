@@ -513,9 +513,11 @@ sitemap: false
       <h2 class="subhead">Rendered Outputs on Pure Compute SMs</h2>
       <div class="prose">
         <p>
-          Sample outputs rendered 100% on pure compute queues (zero hardware rasterizer or ROPs) across DirectX 12
-          (<code>vkd3d-proton</code>), DirectX 11 Deferred HDR PBR (<code>DXVK</code>), 1M-triangle 1080p PBR stress
-          testing, and windowed MIT-SHM WSI presentation:
+          All outputs below are rendered <strong>100% live on pure compute queues</strong> (zero hardware rasterizer or
+          ROPs) through <code>libvulkan_smrast.so</code> &mdash; spanning DirectX 12 (<code>vkd3d-proton</code>),
+          DirectX 11 Deferred HDR PBR (<code>DXVK</code>), Khronos public glTF 2.0 assets (<code>DamagedHelmet</code>
+          &amp; Crytek <code>Sponza</code>), procedural exterior terrain &amp; reflective water, blackbody volumetric
+          fire, and SIGGRAPH Nubis-style multi-scattering volumetric clouds with crepuscular god-rays:
         </p>
       </div>
       <div class="gallery-grid">
@@ -527,17 +529,37 @@ sitemap: false
         <figure>
           <img src="{{ '/smrast-vk/static/images/dx12_vkd3d_h20.jpg' | relative_url }}"
                alt="DirectX 12 3D lit textured cube with 2x MRT via vkd3d-proton on compute SMs">
-          <figcaption>DirectX 12 (vkd3d-proton 3.1.0) &mdash; 2&times; MRT + Bindless Texture2DArray</figcaption>
+          <figcaption>DirectX 12 (<code>vkd3d-proton 3.1.0</code>) &mdash; 2&times; MRT + Bindless Texture2DArray</figcaption>
         </figure>
         <figure>
           <img src="{{ '/smrast-vk/static/images/dx11_deferred_mrt_h20.jpg' | relative_url }}"
                alt="DirectX 11 3-RT Deferred HDR PBR via DXVK on compute SMs">
-          <figcaption>DirectX 11 (DXVK 3.1.1) &mdash; 3-RT Deferred HDR PBR + Indirect Instancing</figcaption>
+          <figcaption>DirectX 11 (<code>DXVK 3.1.1</code>) &mdash; 3-RT Deferred HDR PBR + Indirect Instancing</figcaption>
         </figure>
         <figure>
-          <img src="{{ '/smrast-vk/static/images/vkcube_h20.jpg' | relative_url }}"
-               alt="Windowed vkcube via overlapped AVX2 MIT-SHM WSI on compute SMs">
-          <figcaption>Windowed <code>vkcube</code> &mdash; Overlapped AVX2 Swizzle + MIT-SHM WSI</figcaption>
+          <img src="{{ '/smrast-vk/static/images/damaged_helmet_pbr.jpg' | relative_url }}"
+               alt="Khronos glTF 2.0 DamagedHelmet PBR with emissive holographic HUD visor rendered on SMRast-VK pure compute SMs">
+          <figcaption>PBR Hero Asset &middot; Khronos <code>DamagedHelmet</code> &mdash; GGX Metallic PBR, Emissive HUD &amp; HDR IBL</figcaption>
+        </figure>
+        <figure>
+          <img src="{{ '/smrast-vk/static/images/sponza_interior.jpg' | relative_url }}"
+               alt="Khronos / Crytek Sponza Atrium interior with 262K triangles, 69 PBR textures, and 2048x2048 PCF shadows rendered on SMRast-VK">
+          <figcaption>Interior &middot; Khronos / Crytek <code>Sponza</code> &mdash; 262K Tris, 69 PBR Textures &amp; 2048&sup2; PCF Shadows</figcaption>
+        </figure>
+        <figure>
+          <img src="{{ '/smrast-vk/static/images/alpine_sunset_exterior.jpg' | relative_url }}"
+               alt="Exterior golden-hour alpine peaks with cast shadows and Fresnel reflective glacial lake rendered on SMRast-VK">
+          <figcaption>Exterior &middot; Alpine Peaks &amp; Glacial Lake &mdash; 205K-Tri Terrain, Cast Shadows &amp; Fresnel Water</figcaption>
+        </figure>
+        <figure>
+          <img src="{{ '/smrast-vk/static/images/volumetric_fire_plume.jpg' | relative_url }}"
+               alt="Physically-based blackbody volumetric fire, pyroclastic smoke, and glowing embers on a wet basalt brazier rendered on SMRast-VK">
+          <figcaption>Flame Rendering &middot; Blackbody Volumetric Fire &mdash; 96-Step Planck Emission, Pyroclastic Smoke &amp; Wet Basalt</figcaption>
+        </figure>
+        <figure>
+          <img src="{{ '/smrast-vk/static/images/volumetric_clouds_godrays.jpg' | relative_url }}"
+               alt="SIGGRAPH Nubis-style multi-scattering volumetric cumulus clouds and crepuscular god-rays over alpine peaks rendered on SMRast-VK">
+          <figcaption>Volume Rendering &middot; Nubis-Style Cloudscape &mdash; 96-Step Perlin-Worley Multi-Scattering &amp; Crepuscular God-Rays</figcaption>
         </figure>
       </div>
     </section>
