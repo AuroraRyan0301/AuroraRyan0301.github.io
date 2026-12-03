@@ -319,30 +319,31 @@ sitemap: false
             Fullscreen quads (&le;6 verts) run as a <strong>1-dispatch fused <code>VS+FS</code> kernel</strong> in
             shared memory (<code>32.8 &mu;s/quad</code>); micro-triangles bypass tile binning via lock-free 64-bit
             <code>atomicMin</code> (<code>CuRast</code>); dense multi-material geometry runs through a tile-binned
-            <strong>128-material Nanite Visibility Buffer</strong> with in-register Top-K peeling and coalesced
-            deferred lighting (<code>K &le; 63</code>).
+            <strong>128-material Nanite Visibility Buffer</strong> with lossless sparse-tile overflow peeling,
+            <strong>Mode 4 Tile-SRAM Fused Blend</strong>, and worst-case-bounded coalesced deferred lighting.
           </p>
         </div>
         <div class="pillar">
           <span class="pillar__tag">3 &middot; Multi-Slot Wave Engine</span>
-          <h3>Eliminate False Stalls &amp; Keep CPU Ahead</h3>
+          <h3>Eliminate Stalls &amp; Compile Hitches</h3>
           <p>
             A <strong>20-slot <code>SmRasterSlot</code> ring</strong> tracks exact <code>viewport &cap; scissor</code>
             rectangles and byte ranges so non-overlapping passes (like 4-cascade shadow atlases) run concurrently on a
             single compute queue &mdash; cutting GPU idle bubbles to <strong><code>0.21 ms/frame</code></strong>
-            (<code>94.22% GR Active</code>), while lock-free <code>SmFastIndCache</code> (<code>93.3%</code> indirect
-            hit rate) keeps CPU recording ahead of the GPU.
+            (<code>94.22% GR Active</code>), while lock-free <code>SmFastIndCache</code> (<code>93.3%</code> hit rate)
+            and a <strong>persistent <code>VkPipelineCache</code> + 4-thread async pre-compiler</strong> eliminate live
+            shader-compile hitches (<code>0</code> frozen seconds).
           </p>
         </div>
         <div class="pillar">
-          <span class="pillar__tag">4 &middot; Portable + Hardware-Accelerated</span>
+          <span class="pillar__tag">4 &middot; Portable + 0-ULP Depth Invariance</span>
           <h3>Built for Any Datacenter GPU</h3>
           <p>
             Runtime capability probing adapts to wave width, 64-bit atomics, BDA, and bindless support &mdash; running
             <strong>100% standard portable Vulkan 1.3 Compute</strong> across NVIDIA, AMD, and generic compute GPUs.
             On Hopper (<code>sm_90a</code>), optional inline PTX 8.2 kernels (<code>VK_NVX_binary_import</code>, zero
-            <code>nvcc</code> dependency) accelerate hot paths while staying bit-accurate with portable GLSL
-            (<code>0.024 / 255</code> mean diff).
+            <code>nvcc</code> dependency) accelerate hot paths while pure-FP32 Markstein <code>sm_rcp_rn</code>
+            guarantees <strong>0-ULP bit-exact depth invariance</strong> across PTX, GLSL, Fused Quad, and native HW Vulkan.
           </p>
         </div>
       </div>
@@ -395,7 +396,8 @@ sitemap: false
                alt="GPU-Driven Compute Rasterization and Adaptive 3-Tier Fast-Path Pipeline">
           <figcaption>
             Three adaptive compute tiers: 1-Dispatch Fused <code>VS+FS</code> Quads, lock-free 64-bit CuRast
-            micro-triangles, and tile-binned 128-material Nanite Deferred Multi-FS with single-pass register Top-K peeling.
+            micro-triangles, and tile-binned 128-material Nanite Deferred Multi-FS with lossless overflow peeling and
+            Mode 4 Tile-SRAM Fused Blend.
           </figcaption>
         </figure>
       </div>
@@ -421,11 +423,11 @@ sitemap: false
         </div>
         <div class="pillar">
           <span class="pillar__tag">Main Pipeline C</span>
-          <h3>128-Mat Nanite Multi-FS &amp; WaveRT</h3>
+          <h3>128-Mat Nanite Multi-FS &amp; Lossless Blend</h3>
           <p>
-            Coalesces up to 2,048 mixed draws &times; 128 fragment shaders with a 20-slot WaveRT ring, 6-layer
-            <code>sp_discard</code>/<code>sp_bpeel</code> register peeling, coalesced <code>K &le; 63</code> deferred
-            lights, and barrier-free concurrent indirect FS dispatches.
+            Coalesces mixed draws &times; 128 fragment shaders with a 20-slot WaveRT ring, lossless sparse-tile
+            overflow peeling (<code>sp_discard</code> / <code>NaniteBlend</code>), Mode 4 Tile-SRAM Fused Blend
+            (SMEM Bitonic sort + exact UNORM ROP), and barrier-free concurrent indirect FS dispatches.
           </p>
         </div>
       </div>
@@ -437,11 +439,12 @@ sitemap: false
         <p>
           Evaluated on our primary pure-compute testbed (<strong>NVIDIA H20</strong>, 78 SMs, 96 GB HBM3, pure compute
           queue <code>qf[2]</code>, <strong>0.00%</strong> hardware VTG/Pixel warps) and verified per-pixel against
-          native <strong>NVIDIA RTX PRO 5000 hardware Vulkan</strong> across both live DX11 AAA gameplay and UE4
-          Deferred PBR workloads. Across the official Khronos <code>VK-GL-CTS 1.3.9.2</code> 36-module core suite
+          native <strong>NVIDIA RTX PRO 5000 hardware Vulkan</strong> across live DX11 AAA gameplay, UE4 Deferred PBR,
+          and 6/6 lossless overdraw &amp; 0-ULP Reverse-Z <code>EQUAL</code> torture tests (<code>0 / 65,536</code>
+          pixel diff). Across the official Khronos <code>VK-GL-CTS 1.3.9.2</code> 36-module core suite
           (uncertified developer baseline), SMRast-VK achieves <strong>16,432 / 16,432 passed (100.00% excl. 10
-          unavoidable spec/driver NotSupported, 0 failed, 0 crashes, 0 Xids)</strong> and <strong>33 / 33</strong>
-          self-hosted regression tests across both PTX and portable Vulkan Compute.
+          unavoidable spec/driver NotSupported, 0 failed, 0 crashes, 0 Xids)</strong> and <strong>18 / 18</strong>
+          self-hosted regression, audit-hardening &amp; lossless differential test binaries across both PTX and portable Vulkan Compute.
         </p>
       </div>
 
@@ -613,7 +616,7 @@ export VK_ICD_FILENAMES="$PWD/smrast_icd.json"
 export VK_DRIVER_FILES="$PWD/smrast_icd.json"
 # Optional: SMRAST_HOPPER_PTX=0 (force portable Vulkan Compute) | SMRAST_GPU_INDEX=0
 
-# Run the 33/33 conformance + differential suite &amp; 1M-tri 1080p PBR benchmark:
+# Run the conformance + differential suite &amp; 1M-tri 1080p PBR benchmark:
 bash scripts/run_conformance_suite.sh
 ./build/smrast_stress_bench --width 1920 --height 1080 --tris 1000000 --frames 25</pre>
       </div>
